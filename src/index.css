@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-deep: #04060d;
+  --color-bg-navy: #070b17;
+  --color-bg-surface: #0c1224;
+  --color-bg-elevated: #111a33;
+
+  --color-accent-purple: #8b5cf6;
+  --color-accent-blue: #3b82f6;
+  --color-accent-cyan: #22d3ee;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-deep);
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg-deep);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #04060d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.55));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.85), rgba(34, 211, 238, 0.85));
+  }
+}
+
+/* ===== Reusable Futuristic Utilities ===== */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.62), rgba(7, 11, 23, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(17, 26, 51, 0.58), rgba(8, 12, 26, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.glass-card:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #f8fafc 0%, #c4b5fd 42%, #38bdf8 76%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(120deg, #a78bfa 0%, #60a5fa 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.25),
+    0 18px 45px -15px rgba(139, 92, 246, 0.45);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.25),
+    0 18px 45px -15px rgba(34, 211, 238, 0.4);
+}
+
+.section-heading-line {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  border-radius: 9999px;
+}
+
+/* ===== CSS 3D Helpers ===== */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-32 {
+  transform: translateZ(32px);
+}
+
+/* ===== Ambient & Floating Animations ===== */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes frame-tilt-3d {
+  0%,
+  100% {
+    transform: rotateY(-6deg) rotateX(3deg);
+  }
+  50% {
+    transform: rotateY(6deg) rotateX(-2deg);
+  }
+}
+
+@keyframes shimmer-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 6.2s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbit-spin 22s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 7s ease-in-out infinite;
+}
+
+.animate-frame-tilt {
+  animation: frame-tilt-3d 9s ease-in-out infinite;
+}
+
+.animate-shimmer-border {
+  background-size: 200% 200%;
+  animation: shimmer-border 6s linear infinite;
+}
+
+/* CSS 3D Laptop Fallback styles */
+.css-laptop-wrapper {
+  perspective: 1400px;
+}
+
+.css-laptop-body {
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateY(-22deg);
+  transition: transform 0.25s ease-out;
+}
+
+.css-laptop-screen {
+  transform-origin: bottom center;
+  transform: rotateX(-10deg);
+}
+
+.css-laptop-base {
+  transform-origin: top center;
+  transform: rotateX(72deg);
+}
+
+/* Scrollbar-less horizontal filters on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== Reduced Motion Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-orbit-spin,
+  .animate-pulse-glow,
+  .animate-frame-tilt,
+  .animate-shimmer-border {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
